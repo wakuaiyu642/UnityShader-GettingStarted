@@ -78,12 +78,20 @@ docs/screenshots/        # README 效果图
 | ![运动模糊](docs/screenshots/12-6-motion-blur.jpg) |
 
 > 第 12 章的 Bloom / 高斯模糊 / 边缘检测以 URP `ScriptableRendererFeature` 形式挂在 `URP-Renderer.asset` 上（`Assets/UnityShader/Chapter-12/Scripts/PostProcessing/`）。Bloom 的 `RecordRenderGraph` 在 `isActiveTargetBackBuffer` 时会跳过，且相机需开启 Post Processing、亮度阈值（默认 1.58）只对 HDR 高亮生效，因此普通 LDR 贴图场景里几乎看不到泛光。
+>
+> 实测即使把亮度阈值降到 0.5、强度提到 2.5、开启相机后处理并进入 Play 模式，Bloom Pass 仍未输出任何泛光（边缘检测 Feature 同条件下可以正常出图），因此本章暂未附 Bloom 效果图，`BloomRendererFeature` 的 RenderGraph 实现待排查。
 
 ### 第 13 章 · 基于深度和法线的后处理
 
 `GlobalFog.shader` / `FogWithDepthTexture.shader` / `EdgeDetectDepthNormal.shader`
 
 ![全局雾](docs/screenshots/13-3-global-fog.jpg)
+
+| 边缘检测（叠加在原画面上） | 边缘检测（白底，只显示边缘） |
+| --- | --- |
+| ![边缘检测叠加](docs/screenshots/13-edge-overlay.jpg) | ![边缘检测](docs/screenshots/13-edge-only.jpg) |
+
+上图为 `EdgeDetectDepthNormal`（`EdgeDetectRendererFeature` + `EdgeDetectDepthNormalMat`）在 `Scene_12_6` 上的效果：左图 `edgeOnly = 0` 把黑色描边叠在原画面上，右图 `edgeOnly = 1` 只输出白底黑边的深度/法线边缘。注意该 Feature 默认 `m_Active = 0`，且需要相机开启 Post Processing 才会执行（`AfterRenderingPostProcessing` 注入点）。
 
 ### PBR 与 Shadertoy
 
