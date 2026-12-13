@@ -1,0 +1,121 @@
+#pragma kernel CSMain
+
+struct EdgeSegment
+{
+    float3 start;
+    float3 end;
+    uint valid;
+};
+
+// Mesh 数据
+StructuredBuffer<float2> _UVBuffer;
+StructuredBuffer<float3> _PositionBuffer;
+StructuredBuffer<uint> _IndexBuffer;
+
+// 输出的边缘线段
+RWStructuredBuffer<EdgeSegment> _EdgeSegments;
+
+// 噪声纹理
+Texture2D<float4> _NoiseTexture;
+SamplerState sampler_NoiseTexture;
+
+uint _TriangleCount;
+float _Target;
+
+// 判断一条边是否穿过阈值
+bool IsCrossing(float valueA, float valueB, float target)
+{
+    return (valueA - target) * (valueB - target) < 0.0;
+}
+
+// 计算交点比例
+float CalculateT(float valueA, float valueB, float target)
+{
+    return (target - valueA) / (valueB - valueA);
+}
+
+// 计算交点的位置
+float3 CalculatePosition(
+    float3 positionA,
+    float3 positionB,
+    float t)
+{
+    return lerp(positionA, positionB, t);
+}
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    uint triangleIndex = id.x;
+
+    if (triangleIndex >= _TriangleCount)
+        return;
+
+    // 默认这个三角形没有有效线段
+    EdgeSegment segment;
+    segment.start = float3(0, 0, 0);
+    segment.end = float3(0, 0, 0);
+    segment.valid = 0;
+
+    // 读取三角形的三个顶点索引
+    uint indexA = _IndexBuffer[triangleIndex * 3 + 0];
+    uint indexB = _IndexBuffer[triangleIndex * 3 + 1];
+    uint indexC = _IndexBuffer[triangleIndex * 3 + 2];
+
+    // 读取三个顶点的 UV
+    float2 uvA = _UVBuffer[indexA];
+    float2 uvB = _UVBuffer[indexB];
+    float2 uvC = _UVBuffer[indexC];
+
+    // 读取三个顶点的模型空间位置
+    float3 posA = _PositionBuffer[indexA];
+    float3 posB = _PositionBuffer[indexB];
+    float3 posC = _PositionBuffer[indexC];
+
+    // 采样噪声纹理
+    float noiseA = _NoiseTexture.SampleLevel(sampler_NoiseTexture, uvA, 0).r;
+    float noiseB = _NoiseTexture.SampleLevel(sampler_NoiseTexture, uvB, 0).r;
+    float noiseC = _NoiseTexture.SampleLevel(sampler_NoiseTexture, uvC, 0).r;
+
+    // 最多收集两个交点
+    float3 intersections[3];
+    uint intersectionCount = 0;
+
+    // 检查 AB
+    if (IsCrossing(noiseA, noiseB, _Target))
+    {
+        float t = CalculateT(noiseA, noiseB, _Target);
+        intersections[intersectionCount] =
+            CalculatePosition(posA, posB, t);
+        intersectionCount++;
+    }
+
+    // 检查 BC
+    if (IsCrossing(noiseB, noiseC, _Target))
+    {
+        float t = CalculateT(noiseB, noiseC, _Target);
+        intersections[intersectionCount] =
+            CalculatePosition(posB, posC, t);
+        intersectionCount++;
+    }
+
+    // 检查 CA
+    if (IsCrossing(noiseC, noiseA, _Target))
+    {
+        float t = CalculateT(noiseC, noiseA, _Target);
+        intersections[intersectionCount] =
+            CalculatePosition(posC, posA, t);
+        intersectionCount++;
+    }
+
+    // 普通情况下，交点数量为 2
+    if (intersectionCount == 2)
+    {
+        segment.start = intersections[0];
+        segment.end = intersections[1];
+        segment.valid = 1;
+    }
+
+    // 每个三角形写入自己的位置，不会互相覆盖
+    _EdgeSegments[triangleIndex] = segment;
+}

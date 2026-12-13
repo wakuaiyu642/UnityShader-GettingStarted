@@ -1,0 +1,209 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7631323449030119152
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13e6aec2578046644907960c12a04cba, type: 3}
+  m_Name: EdgeDetectRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::EdgeDetectRendererFeature
+  m_Active: 0
+  settings:
+    material: {fileID: 2100000, guid: 59980b4cab7b8d9409fdb001f7e47524, type: 2}
+    edgeOnly: 0
+    edgeColor: {r: 0, g: 0, b: 0, a: 1}
+    backgroundColor: {r: 1, g: 1, b: 1, a: 1}
+    sampleDistance: 1
+    sensitivityDepth: 0.42
+    sensitivityNormals: 0.1
+--- !u!114 &-5760036269928474892
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88181871869fefb48b489ad1e48fae39, type: 3}
+  m_Name: GaussianBlurRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::GaussianBlurRendererFeature
+  m_Active: 0
+  blurMaterial: {fileID: 2100000, guid: c233ae38155474c40b46d30497d598dc, type: 2}
+  downSample: 2
+  iterations: 1
+  blurSpread: 0.467
+  injectionPoint: 600
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
+  m_Name: URP-Renderer
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalRendererData
+  debugShaders:
+    debugReplacementPS: {fileID: 4800000, guid: cf852408f2e174538bcd9b7fda1c5ae7, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
+    probeVolumeSamplingDebugComputeShader: {fileID: 7200000, guid: 53626a513ea68ce47b59dc1299fe3959, type: 3}
+  probeVolumeResources:
+    probeVolumeDebugShader: {fileID: 0}
+    probeVolumeFragmentationDebugShader: {fileID: 0}
+    probeVolumeOffsetDebugShader: {fileID: 0}
+    probeVolumeSamplingDebugShader: {fileID: 0}
+    probeSamplingDebugMesh: {fileID: 0}
+    probeSamplingDebugTexture: {fileID: 0}
+    probeVolumeBlendStatesCS: {fileID: 0}
+  m_RendererFeatures:
+  - {fileID: 6907666365364974065}
+  - {fileID: -5760036269928474892}
+  - {fileID: 5157264909328338342}
+  - {fileID: 6897673998038631922}
+  - {fileID: 7071029186920912155}
+  - {fileID: 4380729229835105595}
+  - {fileID: -7631323449030119152}
+  m_RendererFeatureMap: f1317efef5f5dc5ff4168ccd873d10b0a64d1a551c499247f2858aadf475b95f1b15d7e2945721623bf57d41067acb3c1071736ec1171896l
+  xrSystemData: {fileID: 0}
+  postProcessData: {fileID: 0}
+  m_AssetVersion: 3
+  m_PrepassLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_OpaqueLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_TransparentLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_DefaultStencilState:
+    overrideStencilState: 0
+    stencilReference: 0
+    stencilCompareFunction: 8
+    passOperation: 2
+    failOperation: 0
+    zFailOperation: 0
+  m_ShadowTransparentReceive: 1
+  m_RenderingMode: 0
+  m_DepthPrimingMode: 0
+  m_CopyDepthMode: 1
+  m_DepthAttachmentFormat: 0
+  m_DepthTextureFormat: 0
+  m_AccurateGbufferNormals: 0
+  m_IntermediateTextureMode: 1
+  m_TileOnlyMode: 0
+--- !u!114 &3216173971226658226
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1002de90b81d794db138727921b9576, type: 3}
+  m_Name: GlobalFogRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalFogRendererFeature
+  m_Active: 1
+  fogShader: {fileID: 0}
+  settings:
+    fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    fogDensity: 1
+    fogStart: 0
+    fogEnd: 10
+--- !u!114 &4380729229835105595
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1002de90b81d794db138727921b9576, type: 3}
+  m_Name: GlobalFogRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::GlobalFogRendererFeature
+  m_Active: 0
+  fogShader: {fileID: 4800000, guid: 2beeb6cce446afd4eb1b4e8c7a00b8e3, type: 3}
+  settings:
+    fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    fogDensity: 0.85
+    fogStart: 0
+    fogEnd: 10
+--- !u!114 &5157264909328338342
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd892bcdb33bba44b15da26cd8537d2, type: 3}
+  m_Name: BloomRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::BloomRendererFeature
+  m_Active: 1
+  settings:
+    bloomMaterial: {fileID: 2100000, guid: 39d813bc9b594e242b63ce4ab426e16a, type: 2}
+    iterations: 4
+    blurSpread: 1.35
+    downSample: 3
+    luminanceThreshold: 1.58
+    bloomIntensity: 1.33
+    renderPassEvent: 550
+--- !u!114 &6897673998038631922
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f070ca75034c9bb45831d0a23161183b, type: 3}
+  m_Name: MotionBlurRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::MotionBlurRendererFeature
+  m_Active: 0
+  motionBlurMaterial: {fileID: 2100000, guid: acd65e9a663991e48878ee15f7054452, type: 2}
+--- !u!114 &6907666365364974065
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
+  m_Name: FullScreenPassRendererFeature
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.FullScreenPassRendererFeature
+  m_Active: 0
+  injectionPoint: 600
+  fetchColorBuffer: 1
+  requirements: 0
+  passMaterial: {fileID: 2100000, guid: 9ede697dc4efbe543b4c6b02080a44e1, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
+  m_Version: 1
+--- !u!114 &7071029186920912155
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6239ebc64db103a4e8acbce395fd6e8c, type: 3}
+  m_Name: CameraMotionBlurRendererFeature
+  m_EditorClassIdentifier: Assembly-CSharp::CameraMotionBlurRendererFeature
+  m_Active: 0
+  motionBlurMaterial: {fileID: 2100000, guid: 7080eed7f39a0bf4b9697bb406a055d3, type: 2}
